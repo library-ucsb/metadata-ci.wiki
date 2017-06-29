@@ -1,3 +1,5 @@
+# Jenkins shell scripts
+## For PRs
 ```shell
 # one of our Jenkins workers is broken so we have to hold its hand
 # through every little thing
@@ -16,3 +18,18 @@ full_paths=$(for file in $changes; do echo "../$file"; done)
 
 bundle exec bin/check $full_paths
 ```
+## For testing master
+```shell
+# one of our Jenkins workers is broken so we have to hold its hand
+# through every little thing
+export PATH="~/.rbenv/bin:$PATH"
+eval "$(rbenv init -)"
+
+rm -rf metadata-ci
+git clone --depth=1 https://github.com/ucsblibrary/metadata-ci.git
+
+pushd metadata-ci
+bundle install
+
+bundle exec bin/check ../ingest-ready
+``
