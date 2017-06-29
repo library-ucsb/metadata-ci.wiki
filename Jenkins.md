@@ -32,4 +32,4 @@ pushd metadata-ci
 bundle install
 
 bundle exec bin/check ../ingest-ready
-``
+```
