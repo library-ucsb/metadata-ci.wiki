@@ -1,5 +1,6 @@
 # Jenkins shell scripts
 ## For PRs
+The rest of the Jenkins project configuration is largely the same as https://github.com/ucsblibrary/alexandria/blob/master/doc/ci.md
 ```shell
 # one of our Jenkins workers is broken so we have to hold its hand
 # through every little thing
